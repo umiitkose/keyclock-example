@@ -32,5 +32,3 @@ build/
 ### VS Code ###
 .vscode/
 
-# Yerel Keycloak realm dosyası kullanıcı ve client secret içerir
-keycloak/import/*.json
