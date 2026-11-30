@@ -1,0 +1,4 @@
+$kind: collection
+name: Araç tipi
+description: Liste giriş yapmış her kullanıcıya, oluşturma yalnız admin'e açıktır.
+order: 3000

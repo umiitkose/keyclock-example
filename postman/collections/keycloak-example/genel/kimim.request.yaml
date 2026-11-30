@@ -1,0 +1,10 @@
+$kind: http-request
+name: Kimim
+method: GET
+url: 'http://{{apiUrl}}/api/me'
+order: 3000
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{token}}'

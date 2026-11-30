@@ -1,0 +1,20 @@
+$kind: http-request
+name: Olustur
+method: POST
+url: 'http://{{apiUrl}}/api/arac-tipleri'
+order: 2000
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{token}}'
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "kod": "TRAKTOR",
+      "ad": "Traktör"
+    }

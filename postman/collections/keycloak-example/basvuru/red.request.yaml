@@ -1,0 +1,23 @@
+$kind: http-request
+name: Red
+method: POST
+url: 'http://{{apiUrl}}/api/basvurular/:id/red'
+order: 9000
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{token}}'
+headers:
+  - key: Content-Type
+    value: application/json
+pathVariables:
+  - key: id
+    value: '{{basvuruId}}'
+    description: Kayıt hâlâ BEKLEMEDE ise 200, değilse 409.
+body:
+  type: json
+  content: |-
+    {
+      "not": "Eksik belge"
+    }

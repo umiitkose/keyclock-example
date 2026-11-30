@@ -1,0 +1,14 @@
+$kind: http-request
+name: Baskasinin basvurusu
+method: GET
+url: 'http://{{apiUrl}}/api/basvurular/:id'
+order: 4000
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{token}}'
+pathVariables:
+  - key: id
+    value: '{{basvuruId}}'
+    description: Veli sahibi olmadığı için 403 beklenir.

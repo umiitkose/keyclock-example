@@ -1,0 +1,22 @@
+$kind: http-request
+name: Onay
+method: POST
+url: 'http://{{apiUrl}}/api/basvurular/:id/onay'
+order: 8000
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{token}}'
+headers:
+  - key: Content-Type
+    value: application/json
+pathVariables:
+  - key: id
+    value: '{{basvuruId}}'
+body:
+  type: json
+  content: |-
+    {
+      "not": "Belgeler tam"
+    }

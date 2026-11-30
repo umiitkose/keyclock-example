@@ -1,0 +1,972 @@
+{
+  "info": {
+    "name": "Keycloak Example",
+    "description": "Yerel araç tescil başvuru API'si. Önce Kimlik klasöründen token alın. Her giriş Yerel environment içindeki token değerini yeniler. Demo şifreler yalnızca localhost içindir ve README ile aynıdır.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "keycloakUrl",
+      "value": "localhost:8080"
+    },
+    {
+      "key": "apiUrl",
+      "value": "localhost:8081"
+    },
+    {
+      "key": "clientId",
+      "value": "test-client"
+    },
+    {
+      "key": "aliPassword",
+      "value": "Ali123!"
+    },
+    {
+      "key": "veliPassword",
+      "value": "Veli123!"
+    },
+    {
+      "key": "aysePassword",
+      "value": "Ayse123!"
+    },
+    {
+      "key": "mehmetPassword",
+      "value": "Mehmet123!"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "basvuruId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Kimlik",
+      "description": "test-client ile password grant. Her giriş Yerel environment içindeki token değerini son access token ile değiştirir.",
+      "item": [
+        {
+          "name": "Ali token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "password",
+                  "type": "text"
+                },
+                {
+                  "key": "client_id",
+                  "value": "{{clientId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "username",
+                  "value": "ali",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{aliPassword}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://{{keycloakUrl}}/realms/ulastirma-lab/protocol/openid-connect/token",
+              "protocol": "http",
+              "host": [
+                "{{keycloakUrl}}"
+              ],
+              "path": [
+                "realms",
+                "ulastirma-lab",
+                "protocol",
+                "openid-connect",
+                "token"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('token', '');",
+                  "pm.collectionVariables.set('token', '');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "const accessToken = body && body.access_token ? body.access_token : '';",
+                  "pm.environment.set('token', accessToken);",
+                  "pm.collectionVariables.set('token', accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Veli token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "password",
+                  "type": "text"
+                },
+                {
+                  "key": "client_id",
+                  "value": "{{clientId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "username",
+                  "value": "veli",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{veliPassword}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://{{keycloakUrl}}/realms/ulastirma-lab/protocol/openid-connect/token",
+              "protocol": "http",
+              "host": [
+                "{{keycloakUrl}}"
+              ],
+              "path": [
+                "realms",
+                "ulastirma-lab",
+                "protocol",
+                "openid-connect",
+                "token"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('token', '');",
+                  "pm.collectionVariables.set('token', '');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "const accessToken = body && body.access_token ? body.access_token : '';",
+                  "pm.environment.set('token', accessToken);",
+                  "pm.collectionVariables.set('token', accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ayse token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "password",
+                  "type": "text"
+                },
+                {
+                  "key": "client_id",
+                  "value": "{{clientId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "username",
+                  "value": "ayse",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{aysePassword}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://{{keycloakUrl}}/realms/ulastirma-lab/protocol/openid-connect/token",
+              "protocol": "http",
+              "host": [
+                "{{keycloakUrl}}"
+              ],
+              "path": [
+                "realms",
+                "ulastirma-lab",
+                "protocol",
+                "openid-connect",
+                "token"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('token', '');",
+                  "pm.collectionVariables.set('token', '');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "const accessToken = body && body.access_token ? body.access_token : '';",
+                  "pm.environment.set('token', accessToken);",
+                  "pm.collectionVariables.set('token', accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Mehmet token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "password",
+                  "type": "text"
+                },
+                {
+                  "key": "client_id",
+                  "value": "{{clientId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "username",
+                  "value": "mehmet",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{mehmetPassword}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://{{keycloakUrl}}/realms/ulastirma-lab/protocol/openid-connect/token",
+              "protocol": "http",
+              "host": [
+                "{{keycloakUrl}}"
+              ],
+              "path": [
+                "realms",
+                "ulastirma-lab",
+                "protocol",
+                "openid-connect",
+                "token"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('token', '');",
+                  "pm.collectionVariables.set('token', '');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "const accessToken = body && body.access_token ? body.access_token : '';",
+                  "pm.environment.set('token', accessToken);",
+                  "pm.collectionVariables.set('token', accessToken);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Genel",
+      "description": "Açık uçlar ve oturumdaki kullanıcı.",
+      "item": [
+        {
+          "name": "Saglik",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "http://{{apiUrl}}/actuator/health",
+              "protocol": "http",
+              "host": [
+                "{{apiUrl}}"
+              ],
+              "path": [
+                "actuator",
+                "health"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Merhaba",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "http://{{apiUrl}}/api/public/merhaba",
+              "protocol": "http",
+              "host": [
+                "{{apiUrl}}"
+              ],
+              "path": [
+                "api",
+                "public",
+                "merhaba"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Kimim",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://{{apiUrl}}/api/me",
+              "protocol": "http",
+              "host": [
+                "{{apiUrl}}"
+              ],
+              "path": [
+                "api",
+                "me"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Token claimleri",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://{{apiUrl}}/api/me/token",
+              "protocol": "http",
+              "host": [
+                "{{apiUrl}}"
+              ],
+              "path": [
+                "api",
+                "me",
+                "token"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Araç tipi",
+      "description": "Liste giriş yapmış her kullanıcıya, oluşturma yalnız admin'e açıktır.",
+      "item": [
+        {
+          "name": "Listele",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://{{apiUrl}}/api/arac-tipleri",
+              "protocol": "http",
+              "host": [
+                "{{apiUrl}}"
+              ],
+              "path": [
+                "api",
+                "arac-tipleri"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Olustur",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://{{apiUrl}}/api/arac-tipleri",
+              "protocol": "http",
+              "host": [
+                "{{apiUrl}}"
+              ],
+              "path": [
+                "api",
+                "arac-tipleri"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kod\": \"TRAKTOR\",\n  \"ad\": \"Traktör\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Başvuru",
+      "description": "Sırayla çalıştırmak için önce başvuruyu oluşturun. Onay, red ve iptal aynı kayıtta birbirini dışlar; kayıt BEKLEMEDE değilse 409 döner.",
+      "item": [
+        {
+          "name": "Olustur",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://{{apiUrl}}/api/basvurular",
+              "protocol": "http",
+              "host": [
+                "{{apiUrl}}"
+              ],
+              "path": [
+                "api",
+                "basvurular"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"plaka\": \"34 abc 123\",\n  \"aracTipiId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.id) {",
+                  "  pm.collectionVariables.set('basvuruId', String(body.id));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Benim",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://{{apiUrl}}/api/basvurular/benim",
+              "protocol": "http",
+              "host": [
+                "{{apiUrl}}"
+              ],
+              "path": [
+                "api",
+                "basvurular",
+                "benim"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Getir",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://{{apiUrl}}/api/basvurular/{{basvuruId}}",
+              "protocol": "http",
+              "host": [
+                "{{apiUrl}}"
+              ],
+              "path": [
+                "api",
+                "basvurular",
+                "{{basvuruId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Baskasinin basvurusu",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://{{apiUrl}}/api/basvurular/{{basvuruId}}",
+              "protocol": "http",
+              "host": [
+                "{{apiUrl}}"
+              ],
+              "path": [
+                "api",
+                "basvurular",
+                "{{basvuruId}}"
+              ]
+            },
+            "description": "Veli sahibi olmadığı için 403 beklenir."
+          }
+        },
+        {
+          "name": "Guncelle",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://{{apiUrl}}/api/basvurular/{{basvuruId}}",
+              "protocol": "http",
+              "host": [
+                "{{apiUrl}}"
+              ],
+              "path": [
+                "api",
+                "basvurular",
+                "{{basvuruId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"plaka\": \"06 ABC 45\",\n  \"aracTipiId\": 1,\n  \"aciklama\": \"Adres güncellendi\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Listele",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://{{apiUrl}}/api/basvurular?durum=BEKLEMEDE",
+              "protocol": "http",
+              "host": [
+                "{{apiUrl}}"
+              ],
+              "path": [
+                "api",
+                "basvurular"
+              ],
+              "query": [
+                {
+                  "key": "durum",
+                  "value": "BEKLEMEDE"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Istatistik",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://{{apiUrl}}/api/basvurular/istatistik",
+              "protocol": "http",
+              "host": [
+                "{{apiUrl}}"
+              ],
+              "path": [
+                "api",
+                "basvurular",
+                "istatistik"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Onay",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://{{apiUrl}}/api/basvurular/{{basvuruId}}/onay",
+              "protocol": "http",
+              "host": [
+                "{{apiUrl}}"
+              ],
+              "path": [
+                "api",
+                "basvurular",
+                "{{basvuruId}}",
+                "onay"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"not\": \"Belgeler tam\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Red",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://{{apiUrl}}/api/basvurular/{{basvuruId}}/red",
+              "protocol": "http",
+              "host": [
+                "{{apiUrl}}"
+              ],
+              "path": [
+                "api",
+                "basvurular",
+                "{{basvuruId}}",
+                "red"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"not\": \"Eksik belge\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Kayıt hâlâ BEKLEMEDE ise 200, değilse 409."
+          }
+        },
+        {
+          "name": "Iptal",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://{{apiUrl}}/api/basvurular/{{basvuruId}}/iptal",
+              "protocol": "http",
+              "host": [
+                "{{apiUrl}}"
+              ],
+              "path": [
+                "api",
+                "basvurular",
+                "{{basvuruId}}",
+                "iptal"
+              ]
+            },
+            "description": "Yalnızca BEKLEMEDE başvuruda 200 döner."
+          }
+        },
+        {
+          "name": "Sil",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://{{apiUrl}}/api/basvurular/{{basvuruId}}",
+              "protocol": "http",
+              "host": [
+                "{{apiUrl}}"
+              ],
+              "path": [
+                "api",
+                "basvurular",
+                "{{basvuruId}}"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const token = pm.environment.get('token') || pm.collectionVariables.get('token') || '';",
+          "const url = pm.request.url.toString();",
+          "if (url.indexOf('/protocol/openid-connect/token') !== -1) {",
+          "  return;",
+          "}",
+          "if (token) {",
+          "  pm.request.headers.upsert({ key: 'Authorization', value: 'Bearer ' + token });",
+          "} else {",
+          "  pm.request.headers.remove('Authorization');",
+          "}"
+        ]
+      }
+    }
+  ]
+}

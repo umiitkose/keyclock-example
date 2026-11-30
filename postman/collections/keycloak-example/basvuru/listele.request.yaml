@@ -1,0 +1,13 @@
+$kind: http-request
+name: Listele
+method: GET
+url: 'http://{{apiUrl}}/api/basvurular?durum=BEKLEMEDE'
+order: 6000
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{token}}'
+queryParams:
+  - key: durum
+    value: BEKLEMEDE

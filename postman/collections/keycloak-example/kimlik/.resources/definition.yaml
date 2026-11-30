@@ -1,0 +1,4 @@
+$kind: collection
+name: Kimlik
+description: test-client ile password grant. Her giriş Yerel environment içindeki token değerini son access token ile değiştirir.
+order: 1000

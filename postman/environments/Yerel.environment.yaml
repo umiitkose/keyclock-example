@@ -1,0 +1,17 @@
+name: Yerel
+values:
+  - key: keycloakUrl
+    value: 'localhost:8080'
+    enabled: true
+    type: default
+    description: Keycloak taban adresi
+  - key: apiUrl
+    value: 'localhost:8081'
+    enabled: true
+    type: default
+    description: Spring Boot uygulaması
+  - key: token
+    value: ''
+    enabled: true
+    type: secret
+    description: Son alınan access token. Her giriş bu değeri değiştirir.

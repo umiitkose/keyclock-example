@@ -1,0 +1,7 @@
+$kind: http-request
+name: Merhaba
+method: GET
+url: 'http://{{apiUrl}}/api/public/merhaba'
+order: 2000
+auth:
+  type: noauth

@@ -1,0 +1,14 @@
+$kind: http-request
+name: Iptal
+method: POST
+url: 'http://{{apiUrl}}/api/basvurular/:id/iptal'
+order: 10000
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{token}}'
+pathVariables:
+  - key: id
+    value: '{{basvuruId}}'
+    description: Yalnızca BEKLEMEDE başvuruda 200 döner.

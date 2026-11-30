@@ -1,0 +1,39 @@
+$kind: collection
+name: Keycloak Example
+description: >-
+  Yerel araç tescil başvuru API'si. Önce Kimlik klasöründen token alın.
+  Her giriş Yerel environment içindeki token değerini yeniler. Demo şifreler
+  yalnızca localhost içindir ve README ile aynıdır.
+scripts:
+  - type: http:beforeRequest
+    language: text/javascript
+    code: |-
+      const token = pm.environment.get('token') || pm.collectionVariables.get('token') || '';
+      const url = pm.request.url.toString();
+      if (url.indexOf('/protocol/openid-connect/token') !== -1) {
+        return;
+      }
+      if (token) {
+        pm.request.headers.upsert({ key: 'Authorization', value: 'Bearer ' + token });
+      } else {
+        pm.request.headers.remove('Authorization');
+      }
+variables:
+  - key: keycloakUrl
+    value: 'localhost:8080'
+  - key: apiUrl
+    value: 'localhost:8081'
+  - key: clientId
+    value: test-client
+  - key: aliPassword
+    value: 'Ali123!'
+  - key: veliPassword
+    value: 'Veli123!'
+  - key: aysePassword
+    value: 'Ayse123!'
+  - key: mehmetPassword
+    value: 'Mehmet123!'
+  - key: token
+    value: ''
+  - key: basvuruId
+    value: ''

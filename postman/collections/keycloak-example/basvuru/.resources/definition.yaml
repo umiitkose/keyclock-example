@@ -1,0 +1,6 @@
+$kind: collection
+name: Başvuru
+description: >-
+  Sırayla çalıştırmak için önce başvuruyu oluşturun. Onay, red ve iptal aynı
+  kayıtta birbirini dışlar; kayıt BEKLEMEDE değilse 409 döner.
+order: 4000

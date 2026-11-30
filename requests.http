@@ -1,0 +1,76 @@
+### Ali — access token
+POST http://localhost:8080/realms/ulastirma-lab/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&client_id=test-client&username=ali&password=Ali123!
+
+> {% client.global.set("ali", response.body.access_token); %}
+
+### Veli — access token
+POST http://localhost:8080/realms/ulastirma-lab/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&client_id=test-client&username=veli&password=Veli123!
+
+> {% client.global.set("veli", response.body.access_token); %}
+
+### Ayşe — access token
+POST http://localhost:8080/realms/ulastirma-lab/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&client_id=test-client&username=ayse&password=Ayse123!
+
+> {% client.global.set("ayse", response.body.access_token); %}
+
+### Mehmet — access token
+POST http://localhost:8080/realms/ulastirma-lab/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&client_id=test-client&username=mehmet&password=Mehmet123!
+
+> {% client.global.set("mehmet", response.body.access_token); %}
+
+### Kimim?
+GET http://localhost:8081/api/me
+Authorization: Bearer {{ali}}
+
+### Araç tipleri
+GET http://localhost:8081/api/arac-tipleri
+Authorization: Bearer {{ali}}
+
+### Başvuru oluştur (ali, 201)
+POST http://localhost:8081/api/basvurular
+Authorization: Bearer {{ali}}
+Content-Type: application/json
+
+{
+  "plaka": "34 abc 123",
+  "aracTipiId": 1
+}
+
+> {% client.global.set("aliBasvuru", response.body.id); %}
+
+### Kendi başvurularım
+GET http://localhost:8081/api/basvurular/benim
+Authorization: Bearer {{ali}}
+
+### Başkasının başvurusu (veli, 403)
+GET http://localhost:8081/api/basvurular/{{aliBasvuru}}
+Authorization: Bearer {{veli}}
+
+### Tüm başvurular (ayşe, 200)
+GET http://localhost:8081/api/basvurular?durum=BEKLEMEDE
+Authorization: Bearer {{ayse}}
+
+### Onay (ayşe)
+POST http://localhost:8081/api/basvurular/{{aliBasvuru}}/onay
+Authorization: Bearer {{ayse}}
+Content-Type: application/json
+
+{
+  "not": "Belgeler tam"
+}
+
+### Silme (mehmet, 204)
+DELETE http://localhost:8081/api/basvurular/{{aliBasvuru}}
+Authorization: Bearer {{mehmet}}

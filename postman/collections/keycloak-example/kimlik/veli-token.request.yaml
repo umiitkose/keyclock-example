@@ -1,0 +1,34 @@
+$kind: http-request
+name: Veli token
+method: POST
+url: 'http://{{keycloakUrl}}/realms/ulastirma-lab/protocol/openid-connect/token'
+order: 2000
+auth:
+  type: noauth
+headers:
+  - key: Content-Type
+    value: application/x-www-form-urlencoded
+body:
+  type: urlencoded
+  content:
+    - key: grant_type
+      value: password
+    - key: client_id
+      value: '{{clientId}}'
+    - key: username
+      value: veli
+    - key: password
+      value: '{{veliPassword}}'
+scripts:
+  - type: beforeRequest
+    language: text/javascript
+    code: |-
+      pm.environment.set('token', '');
+      pm.collectionVariables.set('token', '');
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      const body = pm.response.json();
+      const accessToken = body && body.access_token ? body.access_token : '';
+      pm.environment.set('token', accessToken);
+      pm.collectionVariables.set('token', accessToken);

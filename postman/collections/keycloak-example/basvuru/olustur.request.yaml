@@ -1,0 +1,28 @@
+$kind: http-request
+name: Olustur
+method: POST
+url: 'http://{{apiUrl}}/api/basvurular'
+order: 1000
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{token}}'
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "plaka": "34 abc 123",
+      "aracTipiId": 1
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      const body = pm.response.json();
+      if (body.id) {
+        pm.collectionVariables.set('basvuruId', String(body.id));
+      }

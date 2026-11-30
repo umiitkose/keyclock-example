@@ -1,0 +1,10 @@
+$kind: http-request
+name: Listele
+method: GET
+url: 'http://{{apiUrl}}/api/arac-tipleri'
+order: 1000
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{token}}'

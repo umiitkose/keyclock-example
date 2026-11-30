@@ -1,0 +1,24 @@
+$kind: http-request
+name: Guncelle
+method: PUT
+url: 'http://{{apiUrl}}/api/basvurular/:id'
+order: 5000
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{token}}'
+headers:
+  - key: Content-Type
+    value: application/json
+pathVariables:
+  - key: id
+    value: '{{basvuruId}}'
+body:
+  type: json
+  content: |-
+    {
+      "plaka": "06 ABC 45",
+      "aracTipiId": 1,
+      "aciklama": "Adres güncellendi"
+    }

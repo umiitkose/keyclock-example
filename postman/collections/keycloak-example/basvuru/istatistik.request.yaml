@@ -1,0 +1,10 @@
+$kind: http-request
+name: Istatistik
+method: GET
+url: 'http://{{apiUrl}}/api/basvurular/istatistik'
+order: 7000
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{token}}'

@@ -1,0 +1,10 @@
+$kind: http-request
+name: Token claimleri
+method: GET
+url: 'http://{{apiUrl}}/api/me/token'
+order: 4000
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{token}}'
